@@ -1,11 +1,11 @@
 export const siteConfig = {
   name: 'CatCafe India',
-  tagline: '58,000 people. One Discord. Always something happening.',
+  tagline: '64,000 people. One Discord. Always something happening.',
   description:
     'No follower count to build, no profile to perform. Just a Discord server where someone is always online to talk about whatever you\'re into. Drop in for five minutes — see if you stay for five hours.',
   discordInvite: 'https://discord.gg/hk639u8FDg',
-  memberCount: '58,000+',
-  onlineCount: '4,500+',
+  memberCount: '64,000+',
+  onlineCount: '5,600+',
   channels: '50+',
   github: '',
   email: '',
@@ -56,7 +56,7 @@ export const staffDirectory: StaffMember[] = [
       summary:
         'Sets the long-term vision and direction of the community, driving its growth, new initiatives, and efforts to build a sustainable future for the server.',
       highlights: [
-        'Turned a six-person private server into a 54,000+ member community',
+        'Turned a six-person private server into a 64,000+ member community',
         'Founded the community around the idea of creating a wholesome Indian Discord space',
         'Continues to drive expansion, new goals, and community monetization efforts',
       ],
@@ -285,29 +285,6 @@ export const staffDirectory: StaffMember[] = [
     },
   },
 
-    {
-    id: 'shae',
-    name: 'Shae',
-    role: 'Girl Lead',
-    team: 'Support',
-    avatar: "🦄",
-    accentColor: '#CF4850',
-    location: 'IND',
-    joined: '2026',
-    bio: 'A veteran among the server’s performers, Shae is deeply invested in karaokes and engaging conversations; keeping members engaged from time to time.',
-    portfolio: {
-      summary:
-        'A proven Girls Lead who supports activities, helping turn events into engaging experiences for members.',
-      highlights: [
-        'Established herself as a Girls Support Staff despite being relatively new to the community',
-        'As an artist, She uses her melodious voice & experience to handle members during karaoke activities',
-        'Handles issues of Girls within the server, ensuring a safe & open enironment for them to have fun.',
-        'Works directly with the community to increase participation and server activity',
-      ],
-      links: [],
-    },
-  },
-
   {
     id: 'seraphyne',
     name: 'Seraphyne',
@@ -324,6 +301,28 @@ export const staffDirectory: StaffMember[] = [
       highlights: [
         'Established herself as a Girls Support Staff despite being relatively new to the community',
         'As an artist, She uses her melodious voice & calm nature to handle members during karaoke activities',
+        'Handles issues of Girls within the server, ensuring a safe & open enironment for them to have fun.',
+        'Works directly with the community to increase participation and server activity',
+      ],
+      links: [],
+    },
+  },
+
+  {
+    id: 'yoshy',
+    name: 'Yoshy',
+    role: 'Girl Lead',
+    team: 'Support',
+    avatar: "🦄",
+    accentColor: '#CF4850',
+    location: 'IND',
+    joined: '2026',
+    bio: 'A veteran among the server’s performers, Yoshy is deeply invested in karaokes and engaging conversations; keeping members engaged from time to time.',
+    portfolio: {
+      summary:
+        'A proven Girls Lead who supports activities, helping to create engaging experiences for members.',
+      highlights: [
+        'Established herself as a Girls Support Staff despite being relatively new to the community',
         'Handles issues of Girls within the server, ensuring a safe & open enironment for them to have fun.',
         'Works directly with the community to increase participation and server activity',
       ],
@@ -354,37 +353,15 @@ export const staffDirectory: StaffMember[] = [
   },
 
   {
-    id: 'sylus',
-    name: 'Sylus',
+    id: 'sinichi',
+    name: 'Sinichi',
     role: 'Assistant Staff',
     team: 'Events',
     avatar: "🦄",
     accentColor: '#CF4850',
     location: 'IND',
     joined: '2025',
-    bio: 'Another new face among the server’s performers, Sylus is competent and enthusiastic, spreading his influence within the server through games, karaokes and engaging conversations.',
-    portfolio: {
-      summary:
-        'A relatively new but proven Assistant Staff who directly hosts and participates in activities, helping turn events into engaging experiences for members.',
-      highlights: [
-        'Established himself as a performer despite being relatively new to the community',
-        'Uses gaming, karaokes and conversation to engage members during activities',
-        'Works directly with the community to increase participation and server activity',
-      ],
-      links: [],
-    },
-  },
-
-  {
-    id: 'shinichi',
-    name: 'Shinichi',
-    role: 'Assistant Staff',
-    team: 'Events',
-    avatar: "🦄",
-    accentColor: '#CF4850',
-    location: 'IND',
-    joined: '2025',
-    bio: 'Among the server’s performers, Shinichi brings his influence within the server through karaokes and engaging conversations.',
+    bio: 'Among the server’s performers, Sinichi brings his influence within the server through karaokes and engaging conversations.',
     portfolio: {
       summary:
         'A relatively new but proven Assistant Staff who directly hosts and participates in activities, helping turn events into engaging experiences for members.',
@@ -560,7 +537,7 @@ export const servicesDirectory: ServiceCategory[] = [
       {
         id: '30d',
         name: '30d Promo Plan',
-        price: '₹3,999',
+        price: '₹4,499',
         unit: 'for 30 days',
         description:
           'A month-long presence with your own dedicated channel, plus a giveaway to drive attention.',
@@ -630,7 +607,7 @@ export const servicesDirectory: ServiceCategory[] = [
       {
         id: '30d',
         name: '30d Promo Plan',
-        price: '₹3,999',
+        price: '₹4,499',
         unit: 'for 30 days',
         description:
           'A month-long presence with your own dedicated channel, plus a giveaway to drive signups.',
