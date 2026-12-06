@@ -42,9 +42,15 @@ export const metadata: Metadata = {
   description:
     "CatCafe India is one of India's largest active Discord communities — a social Discord server where you can make friends, chat, and hang out with 2,500+ Indians online right now. Free and instant to join.",
   keywords: [
-    'catcafe',
+    'cat cafe india',
     'catcafe india',
+    'cat cafe discord',
+    'cat cafe india discord',
+    'catcafe',
+    'cat cafe',
     'india',
+    'promotion',
+    'advertise',
     'indian discord server',
     'india discord server',
     'indian social server',
