@@ -1,24 +1,34 @@
 import type { Metadata } from 'next'
-import { Fredoka, Space_Grotesk, IBM_Plex_Mono } from 'next/font/google'
+import localFont from 'next/font/local'
 import ThemeProvider from '@/components/ThemeProvider'
 import { siteConfig } from '@/lib/config'
 import './globals.css'
 
+// Fonts are self-hosted (src/app/fonts) instead of using next/font/google:
+// Google Fonts sometimes returns extensionless font URLs that crash the
+// next/font loader at build time. See src/app/fonts/README.md.
+
 // Memphis redesign: Fredoka's rounded geometry is the display voice's
 // whole signature — replaces Balthazar (a serif doesn't fit a Memphis
 // direction). Only the weights the type scale actually uses.
-const fredoka = Fredoka({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
+const fredoka = localFont({
+  src: [
+    { path: './fonts/fredoka-latin-500-normal.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/fredoka-latin-600-normal.woff2', weight: '600', style: 'normal' },
+    { path: './fonts/fredoka-latin-700-normal.woff2', weight: '700', style: 'normal' },
+  ],
   variable: '--font-display',
   display: 'swap',
 })
 
 // Space Grotesk carries over the "distinct from display" job Inter
 // was doing for body copy, just with more character.
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
+const spaceGrotesk = localFont({
+  src: [
+    { path: './fonts/space-grotesk-latin-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/space-grotesk-latin-500-normal.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/space-grotesk-latin-600-normal.woff2', weight: '600', style: 'normal' },
+  ],
   variable: '--font-body',
   display: 'swap',
 })
@@ -26,9 +36,11 @@ const spaceGrotesk = Space_Grotesk({
 // Third, distinct type family reserved for kickers, stat counters, and
 // nav/eyebrow labels — gives copy a "data/editorial" accent instead of
 // leaning on Inter for every weight in the hierarchy.
-const plexMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['500', '600'],
+const plexMono = localFont({
+  src: [
+    { path: './fonts/ibm-plex-mono-latin-500-normal.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/ibm-plex-mono-latin-600-normal.woff2', weight: '600', style: 'normal' },
+  ],
   variable: '--font-mono',
   display: 'swap',
 })
@@ -42,30 +54,30 @@ export const metadata: Metadata = {
   description:
     "CatCafe India is one of India's largest active Discord communities — a social Discord server where you can make friends, chat, and hang out with 2,500+ Indians online right now. Free and instant to join.",
   keywords: [
+    'india discord server',
+    'social discord server',
     'cat cafe india',
     'catcafe india',
+    'hangout',
+    'india',
+    'make friends',
+    'promotion',
+    'advertise',
+    'community',
     'cat cafe discord',
     'cat cafe india discord',
     'catcafe',
     'cat cafe',
-    'india',
-    'promotion',
-    'advertise',
     'indian discord server',
-    'india discord server',
     'indian social server',
     'discord server',
-    'social discord server',
-    'make friends',
     'make friends online',
     'discord community',
     'indian discord community',
     'discord server india',
-    'community',
     'server',
     'chat',
-    'friends',
-    'hangout',
+    'friends'
   ],
   authors: [{ name: `${siteConfig.name} Team` }],
   verification: {
@@ -77,7 +89,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${siteConfig.name} — One of India's Largest Active Discord Communities`,
     description:
-      "A social Discord server for India — make friends, chat, and hang out. 2,500+ online right now. Free to join, takes about 10 seconds.",
+      "A social Discord server for India — make friends, chat, and hang out. 5,600+ online right now. Free to join, takes about 10 seconds.",
     url: siteConfig.siteUrl,
     siteName: siteConfig.name,
     images: [
@@ -95,7 +107,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `${siteConfig.name} — One of India's Largest Active Discord Communities`,
     description:
-      "A social Discord server for India — make friends, chat, and hang out. 2,500+ online right now.",
+      "A social Discord server for India — make friends, chat, and hang out. 5,600+ online right now.",
     images: ['/og-image.png'],
   },
   robots: {

@@ -2,24 +2,25 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { siteConfig } from '@/lib/config'
-
-type LiveStats = {
-  memberCount: number
-  onlineCount: number
-  source: 'live' | 'mock' | 'fallback'
-}
+import { useDiscordStats, isLiveSource } from '@/components/LiveCount'
 
 function useCountUp(target: number, duration = 1800, start = false) {
   const [count, setCount] = useState(0)
+  // Remember what's on screen so a refreshed target animates from the
+  // current number instead of dropping back to 0.
+  const shown = useRef(0)
   useEffect(() => {
     if (!start) return
+    const from = shown.current
     let startTime: number
     let raf: number
     const step = (timestamp: number) => {
       if (!startTime) startTime = timestamp
       const progress = Math.min((timestamp - startTime) / duration, 1)
       const eased = 1 - Math.pow(1 - progress, 3)
-      setCount(Math.floor(eased * target))
+      const next = Math.floor(from + eased * (target - from))
+      shown.current = next
+      setCount(next)
       if (progress < 1) raf = requestAnimationFrame(step)
     }
     raf = requestAnimationFrame(step)
@@ -82,27 +83,11 @@ function StatCard({
 }
 
 /**
- * Fetches live counts from /api/discord-stats (which itself calls the
- * Discord API, or falls back to sample values when unconfigured) and
- * merges them with the static config values used for channel count.
+ * Shows live counts from the shared /api/discord-stats store (Discord API,
+ * with the config numbers as a fallback) next to the static config values.
  */
 export default function Stats({ compact = false }: { compact?: boolean }) {
-  const [live, setLive] = useState<LiveStats | null>(null)
-
-  useEffect(() => {
-    let cancelled = false
-    fetch('/api/discord-stats')
-      .then((res) => res.json())
-      .then((data: LiveStats) => {
-        if (!cancelled) setLive(data)
-      })
-      .catch(() => {
-        if (!cancelled) setLive(null)
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [])
+  const live = useDiscordStats()
 
   const loading = live === null
   const memberCount = live?.memberCount ?? 0
@@ -129,9 +114,9 @@ export default function Stats({ compact = false }: { compact?: boolean }) {
               <span className="text-[var(--m-coral-dark)] dark:text-[var(--m-coral)]">Just numbers.</span>
             </h2>
             <p className="text-secondary text-sm mt-4">
-              {live?.source === 'live'
+              {isLiveSource(live)
                 ? 'Live counts, pulled straight from Discord.'
-                : 'Sample counts shown — connect a bot token for live data.'}
+                : 'Showing our last known counts — live data is temporarily unavailable.'}
             </p>
           </div>
         )}

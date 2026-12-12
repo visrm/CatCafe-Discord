@@ -12,7 +12,8 @@ npm install
 
 # 2. Set up environment variables
 cp .env.example .env.local
-# Edit .env.local with your Discord Bot Token and Guild ID
+# Edit .env.local with your Discord Bot Token and Guild ID (optional —
+# live counts also work from the public invite with no setup)
 
 # 3. Start the dev server
 npm run dev
@@ -68,7 +69,7 @@ src/
 │   └── Footer.tsx              # Footer with links
 └── lib/
     ├── config.ts               # ⭐ Single source of truth for branding + staff + services
-    └── discord.ts              # Shared Discord API fetch logic (used by the API route)
+    └── discord.ts              # Discord counts: bot token → public invite → config fallback
 ```
 
 ---

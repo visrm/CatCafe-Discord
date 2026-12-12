@@ -1,4 +1,5 @@
 import { siteConfig } from '@/lib/config'
+import LiveCount from '@/components/LiveCount'
 
 const pillars = [
   {
@@ -52,7 +53,7 @@ export default function About() {
           </h2>
           <p className="text-secondary text-base max-w-2xl mx-auto leading-relaxed">
             That was a few years ago. {siteConfig.name} is now one of India&apos;s largest Discord
-            communities, at {siteConfig.memberCount} members — but the rule hasn&apos;t changed:
+            communities, at <LiveCount kind="members" /> members — but the rule hasn&apos;t changed:
             come as you are, leave when you&apos;re tired of laughing.
           </p>
         </div>
