@@ -3,6 +3,7 @@ import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import Breadcrumbs from '@/components/Breadcrumbs'
+import LiveCount from '@/components/LiveCount'
 import { siteConfig, servicesDirectory } from '@/lib/config'
 
 export const metadata: Metadata = {
@@ -23,7 +24,7 @@ export default function ServicesPage() {
               For advertisers & server owners
             </span>
             <h1 className="font-display font-bold text-4xl md:text-6xl text-primary mb-4">
-              Reach {siteConfig.memberCount}
+              Reach <LiveCount kind="members" />
               <br />
               <span className="text-[var(--m-coral-dark)] dark:text-[var(--m-coral)]">people who are already here.</span>
             </h1>

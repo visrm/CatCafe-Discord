@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { siteConfig } from '@/lib/config'
 import DiscordIcon from '@/components/DiscordIcon'
+import LiveCount from '@/components/LiveCount'
 import ComicText from '@/components/magicui/comic-text'
 import CoolMode from '@/components/magicui/cool-mode'
 
@@ -106,14 +107,14 @@ export default function Hero() {
             style={{ background: 'var(--m-teal)', borderColor: 'var(--m-outline)' }}
           />
           <span className="kicker text-xs">
-            {siteConfig.onlineCount} online, talking right now
+            <LiveCount kind="online" /> online, talking right now
           </span>
         </div>
 
         {/* Headline — type scale per memphis-redesign-instructions.md §2 */}
         <h1 className="mb-5">
           <span className="block font-body font-medium text-2xl sm:text-3xl md:text-4xl text-secondary mb-1.5">
-            {siteConfig.memberCount} people
+            <LiveCount kind="members" /> people
           </span>
           <span className="relative inline-block font-display font-bold text-[50px] md:text-[84px] leading-[1.05] text-primary">
             already found it.
@@ -172,8 +173,8 @@ export default function Hero() {
           style={{ background: 'var(--m-paper-2)' }}
         >
           {[
-            { value: siteConfig.memberCount, label: 'Members' },
-            { value: siteConfig.onlineCount, label: 'Online now' },
+            { value: <LiveCount kind="members" />, label: 'Members' },
+            { value: <LiveCount kind="online" />, label: 'Online now' },
             { value: siteConfig.channels, label: 'Channels' },
           ].map((stat) => (
             <div key={stat.label} className="m-neu flex flex-col items-start rounded-[14px] px-4 py-3 min-w-[100px]">

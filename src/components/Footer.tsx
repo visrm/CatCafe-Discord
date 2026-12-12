@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { siteConfig } from '@/lib/config'
 import Logo from '@/components/Logo'
+import LiveCount from '@/components/LiveCount'
 
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -18,7 +19,7 @@ export default function Footer() {
               <span className="font-display text-xl text-primary">{siteConfig.name}</span>
             </div>
             <p className="text-muted text-sm leading-relaxed max-w-xs">
-              {siteConfig.memberCount} people, one Discord server, zero corporate speak.
+              <LiveCount kind="members" /> people, one Discord server, zero corporate speak.
             </p>
             <div className="flex gap-3 mt-5">
               <a

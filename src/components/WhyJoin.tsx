@@ -1,4 +1,5 @@
 import { siteConfig } from '@/lib/config'
+import LiveCount from '@/components/LiveCount'
 
 /**
  * Memphis "why join" section — homepage only.
@@ -14,7 +15,11 @@ const reasons = [
     icon: '💬',
     color: 'var(--m-mustard)',
     title: 'Always someone online',
-    description: `${siteConfig.onlineCount} people talking at any given hour — no dead chats, no waiting around.`,
+    description: (
+      <>
+        <LiveCount kind="online" /> people talking at any given hour — no dead chats, no waiting around.
+      </>
+    ),
   },
   {
     icon: '🐾',

@@ -42,30 +42,30 @@ export const metadata: Metadata = {
   description:
     "CatCafe India is one of India's largest active Discord communities — a social Discord server where you can make friends, chat, and hang out with 2,500+ Indians online right now. Free and instant to join.",
   keywords: [
+    'india discord server',
+    'social discord server',
     'cat cafe india',
     'catcafe india',
+    'hangout',
+    'india',
+    'make friends',
+    'promotion',
+    'advertise',
+    'community',
     'cat cafe discord',
     'cat cafe india discord',
     'catcafe',
     'cat cafe',
-    'india',
-    'promotion',
-    'advertise',
     'indian discord server',
-    'india discord server',
     'indian social server',
     'discord server',
-    'social discord server',
-    'make friends',
     'make friends online',
     'discord community',
     'indian discord community',
     'discord server india',
-    'community',
     'server',
     'chat',
-    'friends',
-    'hangout',
+    'friends'
   ],
   authors: [{ name: `${siteConfig.name} Team` }],
   verification: {
@@ -77,7 +77,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${siteConfig.name} — One of India's Largest Active Discord Communities`,
     description:
-      "A social Discord server for India — make friends, chat, and hang out. 2,500+ online right now. Free to join, takes about 10 seconds.",
+      "A social Discord server for India — make friends, chat, and hang out. 5,600+ online right now. Free to join, takes about 10 seconds.",
     url: siteConfig.siteUrl,
     siteName: siteConfig.name,
     images: [
@@ -95,7 +95,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `${siteConfig.name} — One of India's Largest Active Discord Communities`,
     description:
-      "A social Discord server for India — make friends, chat, and hang out. 2,500+ online right now.",
+      "A social Discord server for India — make friends, chat, and hang out. 5,600+ online right now.",
     images: ['/og-image.png'],
   },
   robots: {
